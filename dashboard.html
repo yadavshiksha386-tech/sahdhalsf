@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', -apple-system, sans-serif; background: #0d1117; color: #c9d1d9; min-height: 100vh; padding: 20px; }
+.container { max-width: 1400px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+header h1 { font-size: 24px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+header h1 span { color: #58a6ff; }
+.refresh-btn { background: #238636; color: #fff; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; transition: background 0.2s; }
+.refresh-btn:hover { background: #2ea043; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; }
+.card .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #8b949e; margin-bottom: 6px; }
+.card .value { font-size: 32px; font-weight: 700; }
+.card .sub { font-size: 12px; color: #8b949e; margin-top: 4px; }
+.card.users .value { color: #58a6ff; }
+.card.bots .value { color: #f85149; }
+.card.total .value { color: #e6edf3; }
+.card.mobile .value { color: #d2a8ff; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 30px; }
+@media (max-width: 768px) { .row { grid-template-columns: 1fr; } }
+.section { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; }
+.section h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: #e6edf3; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 8px 10px; border-bottom: 1px solid #30363d; color: #8b949e; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+td { padding: 8px 10px; border-bottom: 1px solid #21262d; }
+tr:hover td { background: #1c2128; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+.badge.user { background: rgba(88,166,255,0.15); color: #58a6ff; }
+.badge.bot { background: rgba(248,81,73,0.15); color: #f85149; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.status-dot.user { background: #58a6ff; }
+.status-dot.bot { background: #f85149; }
+.country-bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.country-bar .bar-bg { flex: 1; height: 6px; background: #21262d; border-radius: 3px; overflow: hidden; }
+.country-bar .bar-fill { height: 100%; background: #58a6ff; border-radius: 3px; transition: width 0.5s; }
+.country-bar .country-name { width: 120px; font-size: 13px; }
+.country-bar .country-count { width: 50px; text-align: right; font-size: 13px; color: #8b949e; }
+.chart-bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.chart-bar .bar-label { width: 80px; font-size: 12px; color: #8b949e; }
+.chart-bar .bar-track { flex: 1; height: 20px; background: #21262d; border-radius: 4px; overflow: hidden; display: flex; }
+.chart-bar .bar-user { height: 100%; background: #58a6ff; transition: width 0.5s; }
+.chart-bar .bar-bot { height: 100%; background: #f85149; transition: width 0.5s; }
+.chart-bar .bar-total { font-size: 12px; color: #8b949e; width: 30px; text-align: right; }
+.recent-col { max-height: 400px; overflow-y: auto; }
+.recent-col::-webkit-scrollbar { width: 6px; }
+.recent-col::-webkit-scrollbar-track { background: #21262d; }
+.recent-col::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+.last-updated { text-align: center; margin-top: 20px; font-size: 12px; color: #484f58; }
+.loading { display: flex; justify-content: center; align-items: center; height: 300px; font-size: 18px; color: #8b949e; }
+.loading .spinner { width: 40px; height: 40px; border: 3px solid #21262d; border-top-color: #58a6ff; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { text-align: center; padding: 40px; color: #f85149; }
+.empty { text-align: center; padding: 40px; color: #484f58; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1><span>📊</span> Traffic Dashboard</h1>
+    <button class="refresh-btn" onclick="loadStats()">⟳ Refresh</button>
+  </header>
+
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <span>Loading stats...</span>
+  </div>
+  <div id="error" class="error" style="display:none"></div>
+  <div id="content" style="display:none">
+
+    <div class="cards">
+      <div class="card total">
+        <div class="label">Total Visits</div>
+        <div class="value" id="totalVisits">0</div>
+        <div class="sub">All time</div>
+      </div>
+      <div class="card users">
+        <div class="label">Real Users</div>
+        <div class="value" id="totalUsers">0</div>
+        <div class="sub" id="usersPercent">0% of traffic</div>
+      </div>
+      <div class="card bots">
+        <div class="label">Bots / Crawlers</div>
+        <div class="value" id="totalBots">0</div>
+        <div class="sub" id="botsPercent">0% of traffic</div>
+      </div>
+      <div class="card mobile">
+        <div class="label">Mobile Visitors</div>
+        <div class="value" id="totalMobile">0</div>
+        <div class="sub" id="mobilePercent">0% of users</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="section">
+        <h2>📅 Daily Traffic</h2>
+        <div id="dailyChart"></div>
+      </div>
+      <div class="section">
+        <h2>🌍 Top Countries</h2>
+        <div id="countriesList"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🕐 Recent Visitors</h2>
+      <div class="recent-col">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Type</th>
+              <th>Country</th>
+              <th>Page</th>
+              <th>Device</th>
+              <th>User Agent</th>
+            </tr>
+          </thead>
+          <tbody id="recentTable"></tbody>
+        </table>
+        <div id="emptyVisits" class="empty" style="display:none">No visits recorded yet.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="last-updated">Last updated: <span id="lastUpdated">-</span></div>
+</div>
+
+<script>
+async function loadStats() {
+  document.getElementById('loading').style.display = 'flex';
+  document.getElementById('content').style.display = 'none';
+  document.getElementById('error').style.display = 'none';
+
+  try {
+    const res = await fetch('/api/stats');
+    if (!res.ok) throw new Error('Failed to fetch stats');
+    const data = await res.json();
+
+    const total = data.total || 0;
+    const users = data.users || 0;
+    const bots = data.bots || 0;
+    const userPct = total > 0 ? ((users / total) * 100).toFixed(1) : 0;
+    const botPct = total > 0 ? ((bots / total) * 100).toFixed(1) : 0;
+
+    const mobile = data.recentVisits.filter(v => v.isMobile && !v.isBot).length;
+    const mobilePct = users > 0 ? ((mobile / users) * 100).toFixed(1) : 0;
+
+    document.getElementById('totalVisits').textContent = total.toLocaleString();
+    document.getElementById('totalUsers').textContent = users.toLocaleString();
+    document.getElementById('totalBots').textContent = bots.toLocaleString();
+    document.getElementById('totalMobile').textContent = mobile.toLocaleString();
+    document.getElementById('usersPercent').textContent = `${userPct}% of traffic`;
+    document.getElementById('botsPercent').textContent = `${botPct}% of traffic`;
+    document.getElementById('mobilePercent').textContent = `${mobilePct}% of users`;
+
+    renderDailyChart(data.dailyStats);
+    renderCountries(data.countries, total);
+    renderRecentTable(data.recentVisits);
+
+    document.getElementById('lastUpdated').textContent = new Date().toLocaleString();
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+  } catch (e) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('error').style.display = 'block';
+    document.getElementById('error').innerHTML = '❌ Error loading stats: ' + e.message;
+    try {
+      const pingRes = await fetch('/api/ping');
+      const pingText = await pingRes.text();
+      document.getElementById('error').innerHTML += '<br><br>🔍 <strong>Diagnostics:</strong><br>GET /api/ping → Status ' + pingRes.status + '<br>Response: ' + pingText.substring(0, 200);
+    } catch(pingErr) {
+      document.getElementById('error').innerHTML += '<br><br>🔍 <strong>Diagnostics:</strong><br>GET /api/ping failed: ' + pingErr.message;
+    }
+  }
+}
+
+function renderDailyChart(dailyStats) {
+  const container = document.getElementById('dailyChart');
+  const dates = Object.keys(dailyStats).sort();
+  if (dates.length === 0) {
+    container.innerHTML = '<div class="empty">No daily data yet.</div>';
+    return;
+  }
+  const maxTotal = Math.max(...dates.map(d => dailyStats[d].total), 1);
+  let html = '';
+  dates.slice(-14).forEach(date => {
+    const d = dailyStats[date];
+    const userPct = (d.users / maxTotal) * 100;
+    const botPct = (d.bots / maxTotal) * 100;
+    const shortDate = new Date(date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    html += `<div class="chart-bar">
+      <span class="bar-label">${shortDate}</span>
+      <div class="bar-track">
+        <div class="bar-user" style="width:${userPct}%"></div>
+        <div class="bar-bot" style="width:${botPct}%"></div>
+      </div>
+      <span class="bar-total">${d.total}</span>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function renderCountries(countries, total) {
+  const container = document.getElementById('countriesList');
+  const entries = Object.entries(countries).sort((a, b) => b[1] - a[1]);
+  if (entries.length === 0) {
+    container.innerHTML = '<div class="empty">No country data yet.</div>';
+    return;
+  }
+  const maxCount = entries[0][1];
+  let html = '';
+  entries.slice(0, 10).forEach(([country, count]) => {
+    const pct = (count / maxCount) * 100;
+    html += `<div class="country-bar">
+      <span class="country-name">${country || 'Unknown'}</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <span class="country-count">${count}</span>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function renderRecentTable(visits) {
+  const tbody = document.getElementById('recentTable');
+  const empty = document.getElementById('emptyVisits');
+  if (!visits || visits.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  let html = '';
+  visits.forEach(v => {
+    const time = new Date(v.timestamp).toLocaleString();
+    const type = v.isBot ? 'bot' : 'user';
+    const country = v.country || '-';
+    const page = v.page || '/';
+    const device = v.isMobile ? '📱 Mobile' : '💻 Desktop';
+    const ua = (v.userAgent || '-').substring(0, 60);
+    html += `<tr>
+      <td style="white-space:nowrap;font-size:12px">${time}</td>
+      <td><span class="status-dot ${type}"></span><span class="badge ${type}">${type}</span></td>
+      <td>${country}</td>
+      <td>${page}</td>
+      <td>${device}</td>
+      <td style="font-size:11px;color:#8b949e;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${v.userAgent || ''}">${ua}</td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+loadStats();
+setInterval(loadStats, 30000);
+</script>
+</body>
+</html>

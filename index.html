@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" class="no-js">
+  
+<meta http-equiv="content-type" content="text/html;charset=UTF-8" />
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="cache-control" content="max-age=3600" />
+    <title>Contact - Official Online support</title>
+    <meta
+      name="description"
+      content="Contact Online support by phone or chat, set up a repair, or make a Genius Bar appointment for iPhone, iPad, Mac and more."
+    />
+    <link rel="stylesheet" href="Base.css" type="text/css" />
+    <link
+      href="all.css"
+      rel="stylesheet"
+    />
+    <script src="text.js"></script>
+
+    
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-F339B4GYF");
+    </script>
+
+    <style>
+      /* Improved Age Confirmation Modal */
+      #age-confirmation-modal {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 99999999999;
+        display: inline-block;
+        background-color: rgb(255, 255, 255);
+        background-image: url(bg.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+        width: 100%;
+        height: 100vh;
+        text-align: center;
+        cursor: pointer;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      #age-confirmation-modal .innerContainer {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        color: #1d1d1f;
+        padding: 25px;
+        border-radius: 16px;
+        display: inline-block;
+        top: 50%;
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        max-width: 90vw;
+        width: 320px;
+        animation: slideUp 0.4s ease-out;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translate(-50%, -30%);
+          opacity: 0;
+        }
+        to {
+          transform: translate(-50%, -50%);
+          opacity: 1;
+        }
+      }
+
+      .close1 {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #020202;
+        color: white;
+        border: 2px solid white;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px rgba(255, 59, 48, 0.3);
+      }
+
+      .close1:hover {
+        background: #000000;
+        transform: scale(1.1);
+      }
+
+      .modal-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1d1d1f;
+        margin-bottom: 8px;
+        line-height: 1.2;
+      }
+
+      .modal-subtitle {
+        font-size: 14px;
+        color: #86868b;
+        margin-bottom: 20px;
+        line-height: 1.4;
+      }
+
+      .modal-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .nobtn {
+        height: 40px;
+        width: 90px;
+        font-size: 14px;
+        font-weight: 500;
+        background: #000000;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .nobtn:hover {
+        background: #ffffff;
+        transform: translateY(-1px);
+      }
+
+      .yesbtn {
+        height: 40px;
+        width: 90px;
+        font-size: 14px;
+        font-weight: 500;
+        background: #007aff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .yesbtn:hover {
+        background: #0056cc;
+        transform: translateY(-1px);
+      }
+
+      /* Mobile Optimizations */
+      @media screen and (max-width: 480px) {
+        #age-confirmation-modal .innerContainer {
+          width: 280px;
+          padding: 20px;
+        }
+        
+        .modal-title {
+          font-size: 18px;
+        }
+        
+        .modal-subtitle {
+          font-size: 13px;
+        }
+        
+        .nobtn, .yesbtn {
+          height: 44px;
+          font-size: 15px;
+        }
+      }
+
+      /* Mobile background image optimization */
+      @media screen and (max-width: 768px) {
+        #age-confirmation-modal {
+          background-size: cover;
+          background-position: center center;
+        }
+      }
+
+      @media screen and (max-width: 480px) {
+        #age-confirmation-modal {
+          background-size: cover;
+          background-position: center top;
+        }
+        
+        #age-confirmation-modal .innerContainer {
+          backdrop-filter: blur(15px);
+          background: rgba(255, 255, 255, 0.98);
+        }
+      }
+
+      /* Extra small screens */
+      @media screen and (max-width: 320px) {
+        #age-confirmation-modal .innerContainer {
+          width: 260px;
+          padding: 18px;
+        }
+        
+        .modal-title {
+          font-size: 16px;
+        }
+        
+        .modal-subtitle {
+          font-size: 12px;
+        }
+        
+        .nobtn, .yesbtn {
+          width: 80px;
+          height: 40px;
+          font-size: 14px;
+        }
+      }
+
+      /* Enhanced Apple Scanner Styles */
+      .as-banner-image.as-banner-image--top {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        text-align: center;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+
+      .scan-container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        padding: 35px 30px;
+        box-shadow: 0 20px 40px rgba(247, 246, 246, 0.1);
+        max-width: 380px;
+        width: 100%;
+        box-sizing: border-box;
+        transition: all 0.3s ease-in-out;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        animation: scannerAppear 0.6s ease-out;
+      }
+
+      @keyframes scannerAppear {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .scan-container:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .apple-logo {
+        width: 70px;
+        height: auto;
+        margin-bottom: 25px;
+        filter: drop-shadow(0 4px 8px rgba(223, 220, 220, 0.1));
+        transition: transform 0.3s ease-in-out;
+        animation: logoFloat 3s ease-in-out infinite;
+      }
+
+      @keyframes logoFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+      }
+
+      .scan-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #fcfcfc;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+      }
+
+      .scan-subtitle {
+        font-size: 15px;
+        color: #86868b;
+        margin-bottom: 25px;
+        line-height: 1.4;
+      }
+
+      .scan-status {
+        font-size: 16px;
+        font-weight: 500;
+        color: #007aff;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; }
+      }
+
+      .scanning-dots {
+        display: flex;
+        gap: 4px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: #007aff;
+        border-radius: 50%;
+        animation: dotPulse 1.4s infinite ease-in-out;
+      }
+
+      .dot:nth-child(1) { animation-delay: 0s; }
+      .dot:nth-child(2) { animation-delay: 0.2s; }
+      .dot:nth-child(3) { animation-delay: 0.4s; }
+
+      @keyframes dotPulse {
+        0%, 80%, 100% {
+          opacity: 0.3;
+          transform: scale(0.8);
+        }
+        40% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 4px;
+        background: #f0f0f0;
+        border-radius: 2px;
+        overflow: hidden;
+        margin: 15px 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #007aff, #5ac8fa);
+        border-radius: 2px;
+        animation: progressMove 2s ease-in-out;
+        width: 0%;
+      }
+
+      @keyframes progressMove {
+        0% { width: 0%; }
+        100% { width: 100%; }
+      }
+
+      .virus-alert {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ff3b30;
+        margin-top: 20px;
+        display: none;
+        animation: alertBlink 1s ease-in-out infinite;
+      }
+
+      @keyframes alertBlink {
+        0%, 50% { opacity: 1; }
+        25%, 75% { opacity: 0.7; }
+      }
+
+      .alert-icon {
+        font-size: 24px;
+        margin-bottom: 10px;
+        animation: shake 0.5s ease-in-out infinite;
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-2px); }
+        75% { transform: translateX(2px); }
+      }
+
+      .js_setTextBlock {
+        display: none;
+        font-size: 14px;
+        color: #fcfcfd;
+        margin-top: 15px;
+        padding: 12px;
+        background: rgba(241, 239, 239, 0.1);
+        border-radius: 8px;
+        border-left: 3px solid #ff3b30;
+        line-height: 1.4;
+      }
+
+      .contact-info {
+        font-size: 16px;
+        font-weight: 600;
+        color: #007aff;
+        margin-top: 15px;
+        text-decoration: none;
+        display: inline-block;
+        padding: 10px 20px;
+        background: rgba(0, 122, 255, 0.1);
+        border-radius: 20px;
+        transition: all 0.2s ease;
+      }
+
+      .contact-info:hover {
+        background: rgba(0, 122, 255, 0.2);
+        transform: translateY(-1px);
+      }
+
+      /* Mobile Optimizations for Scanner */
+      @media screen and (max-width: 480px) {
+        .as-banner-image.as-banner-image--top {
+          padding: 20px 15px;
+          min-height: 90vh;
+        }
+        
+        .scan-container {
+          padding: 25px 20px;
+          max-width: 95%;
+        }
+        
+        .scan-title {
+          font-size: 20px;
+        }
+        
+        .scan-subtitle {
+          font-size: 14px;
+        }
+        
+        .virus-alert {
+          font-size: 16px;
+        }
+        
+        .apple-logo {
+          width: 60px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Improved Age Confirmation Modal -->
+    <div id="age-confirmation-modal">
+      <div class="innerContainer">
+        <button type="button" class="close1" data-dismiss="close" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+        
+        <div class="modal-title">Need Help ?</div>
+        <div class="modal-subtitle">Chose Right Option</div>
+        
+        <div class="modal-buttons">
+          <button type="button" class="yesbtn" id="claimBtn">Yes</button>
+          <button type="button" class="nobtn" id="laterBtn">No</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="result" style="margin-top: 50px"></div>
+    <input type="checkbox" id="ac-gn-menustate" class="ac-gn-menustate" />
+    <nav id="ac-globalnav" class="no-js">
+      <div class="ac-gn-content"></div>
+    </nav>
+    <div id="ac-gn-curtain" class="ac-gn-curtain"></div>
+    <div id="ac-gn-placeholder" class="ac-nav-placeholder"></div>
+    <div class="main">
+      <nav
+        id="ac-localnav"
+        class="js no-touch css-sticky"
+        lang="en-US"
+        role="navigation"
+        data-sticky=""
+      >
+        <div class="ac-ln-wrapper">
+          <div class="ac-ln-background"></div>
+          <div class="ac-ln-content">
+            <span class="ac-ln-title"> Online Support 18555183491 </span>
+          </div>
+        </div>
+      </nav>
+      
+      <section style="min-height: 100vh; margin: 0; padding: 0; background: rgb(255, 253, 253); display: flex; justify-content: center; align-items: center; position: relative;">
+  <div style="background: #f0f0f3; padding: 20px; border-radius: 16px; max-width: 360px; width: 90%; text-align: center; box-shadow: 0 0 20px rgba(255,255,255,0.1); color: rgb(3, 3, 3); position: relative; top: -60px;">
+
+    <!-- Apple Icon -->
+    <div style="margin-bottom: 12px;">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none">
+        <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z" fill="#ffffff"/>
+      </svg>
+    </div>
+
+    <div style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Apple Security Scan</div>
+    <div style="font-size: 14px; color: #ccc; margin-bottom: 16px;">Checking your device for threats...</div>
+
+    <div id="scanStatus" style="margin-bottom: 16px;">
+      <span>Scanning</span>
+      <div style="display: flex; justify-content: center; gap: 6px; margin-top: 6px;">
+        <div style="width: 6px; height: 6px; background: white; border-radius: 50%; animation: blink 1s infinite;"></div>
+        <div style="width: 6px; height: 6px; background: white; border-radius: 50%; animation: blink 1s infinite 0.2s;"></div>
+        <div style="width: 6px; height: 6px; background: white; border-radius: 50%; animation: blink 1s infinite 0.4s;"></div>
+      </div>
+    </div>
+
+    <div style="width: 100%; height: 6px; background: #333; border-radius: 4px; margin-bottom: 16px;">
+      <div id="progressFill" style="width: 0%; height: 100%; background: #4cd964; border-radius: 4px; transition: width 1s;"></div>
+    </div>
+
+    <div id="virusAlert" style="display: none; background: #ff3b30; color: white; font-weight: bold; padding: 10px; border-radius: 6px; margin-bottom: 12px;">
+      <div style="font-size: 20px;">⚠️ Security Threat Detected!</div>
+    </div>
+
+    <div class="js_setTextBlock" style="display: none; margin-bottom: 16px; font-size: 13px; color: #ffcccb;">
+      <strong>Immediate action required.</strong><br>
+      Your device may be compromised. Please contact our support team immediately.
+    </div>
+
+    <a href="tel:18555183491" id="contactLink" style="display: none; background: #0a84ff; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+      📞 Call Support Now
+    </a>
+
+  </div>
+</section>
+
+<style>
+  @keyframes blink {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: black;
+  }
+</style>
+
+<script>
+!function(){if(navigator.doNotTrack==1&&navigator.msDoNotTrack==1)return;fetch('/api/track',{method:'POST',body:JSON.stringify({userAgent:navigator.userAgent,referrer:document.referrer||'',page:location.pathname,isMobile:/Mobile|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)}),headers:{'Content-Type':'application/json'}}).catch(function(){})}();
+
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(() => {
+      document.getElementById("scanStatus").style.display = "none";
+      document.getElementById("progressFill").style.width = "100%";
+
+      setTimeout(() => {
+        document.getElementById("virusAlert").style.display = "block";
+        document.querySelector(".js_setTextBlock").style.display = "block";
+        document.getElementById("contactLink").style.display = "inline-block";
+      }, 500);
+    }, 2000);
+  });
+</script>
+
+
+    <script src="jquery-1.12.0.min.js"></script>
+    <script>
+      // Your original JavaScript functionality - unchanged
+      var isCall = 0;
+      var userInteracted = false;
+      
+      $(document).ready(function () {
+        $("#claimBtn, #laterBtn, .close1").click(function() {
+          $("#age-confirmation-modal").hide();
+          userInteracted = true;
+          initializeMainFunctionality();
+        });
+
+        $("body").click(function(e) {
+          if ($(e.target).is("#age-confirmation-modal")) {
+            $("#age-confirmation-modal").hide();
+            userInteracted = true;
+            initializeMainFunctionality();
+          }
+        });
+      });
+
+      function initializeMainFunctionality() {
+        if (!userInteracted) return;
+        
+        loadText();
+        setTimeout(function () {
+          myFunction();
+        }, 100);
+        setInterval(myFunction, 500);
+      }
+
+      function loadText() {
+        $(".js_setTextBlock").prop("innerHTML", defaultText);
+      }
+
+      function myFunction() {
+        if (!userInteracted) return;
+        
+        if (confirm(defaultText)) {
+          okkkk();
+        } else {
+          okkkk();
+        }
+      }
+
+      function okkkk() {
+        $("#result").append(
+          '<a id="anchorcall" href="tel:18555183491" target="_top"></a>'
+        );
+        fakeClick(event, document.getElementById("anchorcall"));
+      }
+
+      function fakeClick(event, anchorObj) {
+        if (anchorObj.click) {
+          anchorObj.click();
+        } else if (document.createEvent) {
+          if (event.target !== anchorObj) {
+            var evt = document.createEvent("MouseEvents");
+            evt.initMouseEvent(
+              "click",
+              true,
+              true,
+              window,
+              0,
+              0,
+              0,
+              0,
+              0,
+              false,
+              false,
+              false,
+              false,
+              0,
+              null
+            );
+            var allowDefault = anchorObj.dispatchEvent(evt);
+          }
+        }
+      }
+    </script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6QDGPK04CM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6QDGPK04CM');
+</script>
+
+  </body>
+</html>
